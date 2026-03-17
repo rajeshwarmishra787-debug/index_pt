@@ -1,0 +1,2682 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pandit Shambhunath Shukla University - AI Campus</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-teal: #008080;
+            --secondary-teal: #006666;
+            --accent-teal: #00a3a3;
+            --light-teal: #e0f2f1;
+            --primary-white: #ffffff;
+            --light-gray: #f8f9fa;
+            --dark-gray: #333333;
+            --glass: rgba(255, 255, 255, 0.85);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --shadow: 0 8px 32px rgba(0, 128, 128, 0.1);
+            --bg-color: #f8f9fa;
+            --text-color: #333333;
+            --card-bg: #ffffff;
+        }
+
+        .dark-mode {
+            --primary-teal: #4db6ac;
+            --secondary-teal: #26a69a;
+            --accent-teal: #80cbc4;
+            --light-teal: #004d40;
+            --primary-white: #ffffff;
+            --light-gray: #1a1a1a;
+            --dark-gray: #f8f9fa;
+            --glass: rgba(30, 30, 30, 0.85);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --shadow: 0 8px 32px rgba(0, 128, 128, 0.3);
+            --bg-color: #121212;
+            --text-color: #f8f9fa;
+            --card-bg: #2d2d2d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            transition: all 0.3s ease;
+            overflow-x: hidden;
+        }
+
+        /* Container for consistent width */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Preloader Styles */
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-teal), var(--secondary-teal));
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+            overflow: hidden;
+        }
+
+        .preloader-content {
+            text-align: center;
+            color: var(--primary-white);
+            z-index: 10;
+            max-width: 800px;
+            padding: 0 2rem;
+        }
+
+        .logo-container {
+            position: relative;
+            margin-bottom: 2rem;
+        }
+
+        .university-logo {
+            width: 120px;
+            height: 120px;
+            background: var(--primary-white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+            animation: pulse 3s infinite ease-in-out;
+            overflow: hidden;
+            border: 3px solid var(--primary-white);
+        }
+
+        .university-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .university-name {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 2rem;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            color: var(--primary-white);
+            line-height: 1.2;
+        }
+
+        .education-sticker {
+            font-size: 1.3rem;
+            font-weight: 600;
+            height: 60px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .sticker-container {
+            position: relative;
+            height: 100%;
+        }
+
+        .sticker {
+            position: absolute;
+            width: 100%;
+            left: 0;
+            opacity: 0;
+            animation: stickerChange 15s infinite;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+            color: var(--primary-white);
+        }
+
+        .sticker:nth-child(1) {
+            animation-delay: 0s;
+        }
+
+        .sticker:nth-child(2) {
+            animation-delay: 5s;
+        }
+
+        .sticker:nth-child(3) {
+            animation-delay: 10s;
+        }
+
+        .loading-container {
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .loading-text {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            opacity: 0.9;
+            letter-spacing: 1px;
+            color: var(--primary-white);
+        }
+
+        .loading-bar {
+            width: 100%;
+            height: 6px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 0.5rem;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .loading-progress {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(to right, var(--primary-white), var(--light-teal), var(--primary-teal));
+            border-radius: 10px;
+            animation: loading 2s ease-in-out forwards;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+        }
+
+        .percentage {
+            text-align: right;
+            font-size: 1rem;
+            font-weight: bold;
+            color: var(--primary-white);
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary-teal), var(--secondary-teal));
+            color: var(--primary-white);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .logo-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .logo-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .logo-text {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: white;
+        }
+        
+        .logo-text span {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: normal;
+        }
+
+        .header-controls {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Navigation Menu with Glassmorphism */
+        .nav-menu {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            border-bottom: 1px solid var(--glass-border);
+            position: sticky;
+            top: 82px;
+            z-index: 999;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .nav-list {
+            display: flex;
+            list-style: none;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-link {
+            display: block;
+            padding: 1rem 0.8rem;
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+            background: transparent;
+            font-size: 0.9rem;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-teal);
+            background: rgba(0, 128, 128, 0.1);
+            border-bottom: 3px solid var(--primary-teal);
+        }
+
+        .nav-link.active {
+            color: var(--primary-teal);
+            background: rgba(0, 128, 128, 0.1);
+            border-bottom: 3px solid var(--primary-teal);
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            min-width: 200px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            border-radius: 0 0 8px 8px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            border: 1px solid var(--glass-border);
+        }
+
+        .nav-item:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-link {
+            display: block;
+            padding: 0.8rem 1rem;
+            color: var(--text-color);
+            text-decoration: none;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            font-size: 0.85rem;
+        }
+
+        .dropdown-link:hover {
+            background: rgba(0, 128, 128, 0.1);
+            color: var(--primary-teal);
+            padding-left: 1.5rem;
+        }
+
+        /* Notification Icon */
+        .notification-icon {
+            position: relative;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+        }
+
+        .notification-icon:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: scale(1.1);
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #ff4757;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+
+        /* Notification Dropdown */
+        .notification-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            width: 300px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            z-index: 1001;
+            border: 1px solid var(--glass-border);
+            padding: 1rem;
+        }
+
+        .notification-icon:hover .notification-dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .notification-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .notification-header h3 {
+            color: var(--text-color);
+            font-size: 1.1rem;
+        }
+
+        .notification-item {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+        }
+
+        .notification-item:last-child {
+            border-bottom: none;
+        }
+
+        .notification-icon-small {
+            color: var(--primary-teal);
+            font-size: 0.9rem;
+            margin-top: 0.2rem;
+        }
+
+        .notification-content h4 {
+            font-size: 0.9rem;
+            margin-bottom: 0.3rem;
+            color: var(--text-color);
+        }
+
+        .notification-content p {
+            font-size: 0.8rem;
+            color: var(--text-color);
+            opacity: 0.8;
+        }
+
+        .notification-time {
+            font-size: 0.7rem;
+            color: var(--text-color);
+            opacity: 0.6;
+            margin-top: 0.3rem;
+        }
+
+        .view-all {
+            display: block;
+            text-align: center;
+            margin-top: 1rem;
+            color: var(--primary-teal);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .view-all:hover {
+            background: rgba(0, 128, 128, 0.1);
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: scale(1.1);
+        }
+
+        /* AI Assistant Button */
+        .ai-assistant-btn {
+            background: linear-gradient(135deg, var(--accent-teal), var(--primary-teal));
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 25px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .ai-assistant-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Photo Slider Section with Images */
+        .photo-slider-section {
+            padding: 0;
+            position: relative;
+            height: 60vh;
+            overflow: hidden;
+            margin-top: 0;
+        }
+
+        .slider-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .slider {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            cursor: grab;
+        }
+
+        .slider:active {
+            cursor: grabbing;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            z-index: 100;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        .slide-content {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            color: white;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            max-width: 400px;
+            backdrop-filter: blur(10px);
+        }
+
+        .slide-content h2 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .slide-content p {
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            opacity: 0.9;
+        }
+
+        .slider-nav {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+
+        .slider-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .slider-dot.active {
+            background: var(--primary-white);
+            transform: scale(1.2);
+        }
+
+        .slider-arrows {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 1rem;
+            transform: translateY(-50%);
+            z-index: 10;
+        }
+
+        .slider-arrow {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            font-size: 1.2rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .slider-arrow:hover {
+            background: rgba(255, 255, 255, 0.4);
+            transform: scale(1.1);
+        }
+
+        /* Manual Navigation Buttons */
+        .manual-nav-buttons {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+
+        .manual-nav-btn {
+            padding: 10px 20px;
+            background: var(--primary-teal);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .manual-nav-btn:hover {
+            background: var(--secondary-teal);
+            transform: translateY(-2px);
+        }
+
+        /* Navigation buttons for slider */
+        .slider-buttons {
+            position: absolute;
+            bottom: 80px;
+            left: 20px;
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+
+        .slider-btn {
+            padding: 8px 16px;
+            background: var(--primary-teal);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .slider-btn:hover {
+            background: var(--secondary-teal);
+            transform: translateY(-2px);
+        }
+
+        /* User Type Selection */
+        .user-selection-section {
+            padding: 2rem 0;
+            background: var(--bg-color);
+            text-align: center;
+        }
+
+        .user-type-selection {
+            display: flex;
+            gap: 1rem;
+            margin: 2rem 0;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .user-type-btn {
+            padding: 0.8rem 1.5rem;
+            border: 2px solid var(--primary-teal);
+            background: transparent;
+            color: var(--primary-teal);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .user-type-btn.active {
+            background: var(--primary-teal);
+            color: white;
+        }
+
+        .user-type-btn:hover {
+            background: var(--light-teal);
+            color: var(--primary-teal);
+        }
+
+        /* AI Features Section */
+        .ai-features {
+            padding: 3rem 0;
+            background: var(--bg-color);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: var(--primary-teal);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--light-teal);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary-teal);
+            margin-bottom: 1rem;
+        }
+
+        /* Virtual Tour with Video Background */
+        .virtual-tour {
+            padding: 3rem 0;
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8));
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tour-video-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+        }
+
+        .tour-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .tour-preview {
+            width: 100%;
+            height: 300px;
+            background: var(--glass);
+            border-radius: 15px;
+            margin: 2rem 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tour-video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+
+        .tour-btn {
+            margin-top: 1rem;
+            padding: 0.8rem 2rem;
+            background: white;
+            color: var(--primary-teal);
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .tour-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        /* Career Recommendation */
+        .career-recommendation {
+            padding: 3rem 0;
+            background: var(--bg-color);
+        }
+
+        .career-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .interest-input {
+            max-width: 600px;
+            margin: 2rem auto;
+        }
+
+        .interest-input textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid var(--light-teal);
+            border-radius: 10px;
+            resize: vertical;
+            min-height: 100px;
+            background: var(--card-bg);
+            color: var(--text-color);
+        }
+
+        .recommend-btn {
+            margin-top: 1rem;
+            padding: 1rem 2rem;
+            background: var(--primary-teal);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .recommend-btn:hover {
+            background: var(--secondary-teal);
+        }
+
+        .recommendation-result {
+            background: var(--light-teal);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-top: 2rem;
+            display: none;
+            border: 1px solid var(--glass-border);
+        }
+
+        .course-card {
+            background: var(--card-bg);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            box-shadow: var(--shadow);
+        }
+
+        /* Event Calendar */
+        .event-calendar {
+            padding: 3rem 0;
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1511578314322-379afb476865?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1469&q=80');
+            background-size: cover;
+            background-position: center;
+            color: #000000;
+        }
+
+        .calendar-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .calendar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .event-card {
+            background: var(--glass);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .event-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* 3D Classroom */
+        .classroom-3d {
+            padding: 3rem 0;
+            background: var(--bg-color);
+            text-align: center;
+        }
+
+        .classroom-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .classroom-preview {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1588072432836-e10032774350?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1472&q=80');
+            background-size: cover;
+            background-position: center;
+            border-radius: 15px;
+            margin: 2rem 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .classroom-btn {
+            margin-top: 1rem;
+            padding: 0.8rem 2rem;
+            background: var(--primary-teal);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .classroom-btn:hover {
+            background: var(--secondary-teal);
+            transform: translateY(-3px);
+        }
+
+        /* Floating Icons - Blue Gradient */
+        .floating-icons {
+            position: fixed;
+            top: 50%;
+            right: 20px;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            z-index: 100;
+        }
+
+        .floating-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #00e5ff, #1200ff);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(18, 0, 255, 0.3);
+        }
+
+        .floating-icon:hover {
+            transform: scale(1.1);
+            background: linear-gradient(135deg, #1200ff, #00e5ff);
+            box-shadow: 0 7px 20px rgba(18, 0, 255, 0.4);
+        }
+
+        /* AI Chatbot */
+        .ai-chatbot {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 350px;
+            height: 500px;
+            background: linear-gradient(135deg, var(--primary-teal), var(--secondary-teal));
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            display: none;
+            flex-direction: column;
+            z-index: 1000;
+            overflow: hidden;
+        }
+
+        .chat-header {
+            background: rgba(0,0,0,0.2);
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+        }
+
+        .chat-body {
+            flex: 1;
+            padding: 1rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .chat-message {
+            max-width: 80%;
+            padding: 0.8rem 1rem;
+            border-radius: 15px;
+            font-size: 0.9rem;
+        }
+
+        .bot-message {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            align-self: flex-start;
+            border-bottom-left-radius: 5px;
+        }
+
+        .user-message {
+            background: rgba(255,255,255,0.9);
+            color: var(--dark-gray);
+            align-self: flex-end;
+            border-bottom-right-radius: 5px;
+        }
+
+        .chat-input {
+            display: flex;
+            padding: 1rem;
+            background: rgba(0,0,0,0.1);
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 25px;
+            outline: none;
+        }
+
+        .send-btn {
+            background: var(--primary-teal);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-left: 0.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--card-bg);
+            color: var(--text-color);
+            padding: 2rem 0 1rem;
+            border-top: 1px solid var(--light-teal);
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 1rem;
+            color: var(--primary-teal);
+        }
+
+        .footer-column p, .footer-column a {
+            color: var(--text-color);
+            margin-bottom: 0.5rem;
+            display: block;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-column a:hover {
+            color: var(--primary-teal);
+            transform: translateX(5px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--light-teal);
+            color: var(--text-color);
+        }
+
+        /* Page Content Sections */
+        .page-section {
+            padding: 3rem 0;
+            background: var(--bg-color);
+            display: none;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        .page-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .page-title {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-teal);
+            text-align: center;
+        }
+
+        .page-content {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .content-card {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        .content-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        /* Mobile Menu Button */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--primary-white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .nav-link {
+                padding: 1rem 0.5rem;
+                font-size: 0.85rem;
+            }
+            
+            .ai-assistant-btn span {
+                display: none;
+            }
+            
+            .ai-assistant-btn {
+                padding: 0.6rem;
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+            }
+            
+            .floating-icons {
+                right: 10px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .ai-chatbot {
+                width: 100%;
+                height: 100%;
+                bottom: 0;
+                right: 0;
+                border-radius: 0;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .user-type-selection {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .floating-icons {
+                display: none;
+            }
+
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .university-name {
+                font-size: 1.5rem;
+            }
+
+            .education-sticker {
+                font-size: 1.1rem;
+            }
+
+            .university-logo {
+                width: 100px;
+                height: 100px;
+            }
+
+            .photo-slider-section {
+                height: 50vh;
+            }
+
+            .slide-content h2 {
+                font-size: 1.2rem;
+            }
+
+            .slide-content p {
+                font-size: 0.8rem;
+            }
+
+            .slider-arrows {
+                padding: 0 0.5rem;
+            }
+
+            .slider-arrow {
+                width: 35px;
+                height: 35px;
+            }
+
+            .slide-content {
+                max-width: 300px;
+                padding: 0.8rem 1rem;
+                left: 10px;
+                bottom: 10px;
+            }
+
+            .slider-buttons {
+                bottom: 70px;
+                left: 10px;
+            }
+
+            .slider-btn {
+                padding: 6px 12px;
+                font-size: 0.8rem;
+            }
+
+            .manual-nav-buttons {
+                bottom: 10px;
+                right: 10px;
+            }
+
+            .manual-nav-btn {
+                padding: 8px 16px;
+                font-size: 0.8rem;
+            }
+
+            .nav-list {
+                flex-direction: column;
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--glass);
+                backdrop-filter: blur(15px);
+                -webkit-backdrop-filter: blur(15px);
+                box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+                border: 1px solid var(--glass-border);
+            }
+
+            .nav-list.active {
+                display: flex;
+            }
+
+            .nav-item {
+                width: 100%;
+            }
+
+            .nav-link {
+                padding: 1rem;
+                border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            }
+
+            .dropdown-menu {
+                position: static;
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                box-shadow: none;
+                display: none;
+                background: rgba(255, 255, 255, 0.1);
+            }
+
+            .nav-item:hover .dropdown-menu {
+                display: block;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .notification-dropdown {
+                width: 280px;
+                right: -50px;
+            }
+
+            .page-title {
+                font-size: 1.8rem;
+            }
+            
+            .tour-preview, .classroom-preview {
+                height: 250px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .university-name {
+                font-size: 1.3rem;
+            }
+            
+            .education-sticker {
+                font-size: 1rem;
+            }
+            
+            .university-logo {
+                width: 80px;
+                height: 80px;
+            }
+            
+            .photo-slider-section {
+                height: 40vh;
+            }
+            
+            .slide-content {
+                max-width: 250px;
+                padding: 0.6rem 0.8rem;
+            }
+            
+            .slide-content h2 {
+                font-size: 1rem;
+            }
+            
+            .slide-content p {
+                font-size: 0.7rem;
+            }
+            
+            .slider-buttons {
+                bottom: 60px;
+                left: 10px;
+            }
+            
+            .slider-btn {
+                padding: 4px 8px;
+                font-size: 0.7rem;
+            }
+            
+            .manual-nav-buttons {
+                bottom: 5px;
+                right: 5px;
+            }
+            
+            .manual-nav-btn {
+                padding: 6px 12px;
+                font-size: 0.7rem;
+            }
+            
+            .section-title {
+                font-size: 1.6rem;
+            }
+            
+            .user-type-btn {
+                padding: 0.6rem 1.2rem;
+                font-size: 0.9rem;
+            }
+            
+            .feature-card {
+                padding: 1rem;
+            }
+            
+            .feature-icon {
+                font-size: 2rem;
+            }
+            
+            .tour-preview, .classroom-preview {
+                height: 200px;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .logo-text {
+                font-size: 1rem;
+            }
+            
+            .logo-text span {
+                font-size: 0.7rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes stickerChange {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            10% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            30% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            40% {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+        }
+
+        @keyframes loading {
+            0% {
+                width: 0%;
+            }
+            100% {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="preloader-content">
+            <div class="logo-container">
+                <div class="university-logo">
+                    <img src="panditsshambhnath logp.webp" alt="Pandit Shambhunath Shukla University Logo">
+                </div>
+            </div>
+            
+            <h1 class="university-name">Pandit Shambhunath Shukla University</h1>
+            
+            <div class="education-sticker">
+                <div class="sticker-container">
+                    <div class="sticker">Excellence in Education & Innovation</div>
+                    <div class="sticker">Knowledge • Integrity • Transformation</div>
+                    <div class="sticker">Empowering Minds, Building Futures</div>
+                </div>
+            </div>
+            
+            <div class="loading-container">
+                <p class="loading-text">Initializing University Experience</p>
+                <div class="loading-bar">
+                    <div class="loading-progress"></div>
+                </div>
+                <div class="percentage" id="percentage">0%</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Website Content -->
+    <div id="main-content" style="display: none;">
+        <!-- Header -->
+        <header>
+            <div class="header-container">
+                <div class="logo">
+                    <div class="logo-img">
+                        <img src="panditsshambhnath logp.webp" alt="Pandit Shambhunath Shukla University Logo">
+                    </div>
+                    <div class="logo-text">
+                        Pandit Shambhunath Shukla University
+                        <span>AI-Powered Campus Experience</span>
+                    </div>
+                </div>
+                <div class="header-controls">
+                    <div class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </div>
+                    <div class="notification-icon" id="notificationIcon">
+                        <i class="fas fa-bell"></i>
+                        <div class="notification-badge">3</div>
+                        <div class="notification-dropdown">
+                            <div class="notification-header">
+                                <h3>Notifications</h3>
+                                <span style="font-size: 0.8rem; color: var(--primary-teal); cursor: pointer;">Mark all as read</span>
+                            </div>
+                            <div class="notification-item">
+                                <div class="notification-icon-small">
+                                    <i class="fas fa-calendar-check"></i>
+                                </div>
+                                <div class="notification-content">
+                                    <h4>Tech Fest Registration</h4>
+                                    <p>Last date to register for Tech Fest 2025 is November 15</p>
+                                    <div class="notification-time">2 hours ago</div>
+                                </div>
+                            </div>
+                            <div class="notification-item">
+                                <div class="notification-icon-small">
+                                    <i class="fas fa-book"></i>
+                                </div>
+                                <div class="notification-content">
+                                    <h4>Library Book Due</h4>
+                                    <p>Your borrowed book "AI Fundamentals" is due tomorrow</p>
+                                    <div class="notification-time">1 day ago</div>
+                                </div>
+                            </div>
+                            <div class="notification-item">
+                                <div class="notification-icon-small">
+                                    <i class="fas fa-chalkboard-teacher"></i>
+                                </div>
+                                <div class="notification-content">
+                                    <h4>New Assignment</h4>
+                                    <p>New assignment posted in Computer Science course</p>
+                                    <div class="notification-time">2 days ago</div>
+                                </div>
+                            </div>
+                            <a href="#" class="view-all">View All Notifications</a>
+                        </div>
+                    </div>
+                    <button class="ai-assistant-btn" id="aiAssistantBtn">
+                        <i class="fas fa-robot"></i>
+                        <span>UniBot Assistant</span>
+                    </button>
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation Menu with Glassmorphism -->
+        <nav class="nav-menu">
+            <div class="nav-container">
+                <ul class="nav-list" id="navList">
+                    <li class="nav-item">
+                        <a href="#home" class="nav-link active">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#about" class="nav-link">About Us</a>
+                        <div class="dropdown-menu">
+                            <a href="history.html" class="dropdown-link">History & Heritage</a>
+                            <a href="vision.html" class="dropdown-link">Vision & Mission</a>
+                            <a href="Ai Club.html" class="dropdown-link">Leadership</a>
+                            <a href="governance" class="dropdown-link">Governance</a>
+                            <a href="ranking" class="dropdown-link">Rankings & Accreditations</a>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#administration" class="nav-link">Administration</a>
+                        <div class="dropdown-menu">
+                            <a href="#vice-chancellor" class="dropdown-link">Vice Chancellor</a>
+                            <a href="#registrar" class="dropdown-link">Registrar</a>
+                            <a href="#finance" class="dropdown-link">Finance Officer</a>
+                            <a href="#departments" class="dropdown-link">Departments</a>
+                            <a href="#centers" class="dropdown-link">Centers & Cells</a>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#admissions" class="nav-link">Admissions & Fees</a>
+                        <div class="dropdown-menu">
+                            <a href="#ug-admissions" class="dropdown-link">Undergraduate Programs</a>
+                            <a href="#pg-admissions" class="dropdown-link">Postgraduate Programs</a>
+                            <a href="#phd-admissions" class="dropdown-link">PhD Programs</a>
+                            <a href="#fee-structure" class="dropdown-link">Fee Structure</a>
+                            <a href="#scholarships" class="dropdown-link">Scholarships</a>
+                            <a href="#admission-process" class="dropdown-link">Admission Process</a>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#academics" class="nav-link">Academics</a>
+                        <div class="dropdown-menu">
+                            <a href="#programs" class="dropdown-link">Programs Offered</a>
+                            <a href="#curriculum" class="dropdown-link">Curriculum</a>
+                            <a href="#faculty" class="dropdown-link">Faculty Directory</a>
+                            <a href="#timetable" class="dropdown-link">Academic Calendar</a>
+                            <a href="#examinations" class="dropdown-link">Examinations</a>
+                            <a href="#library" class="dropdown-link">Library Resources</a>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#research" class="nav-link">Research</a>
+                        <div class="dropdown-menu">
+                            <a href="#publications" class="dropdown-link">Publications</a>
+                            <a href="#projects" class="dropdown-link">Research Projects</a>
+                            <a href="#grants" class="dropdown-link">Grants & Funding</a>
+                            <a href="#collaborations" class="dropdown-link">Collaborations</a>
+                            <a href="#conferences" class="dropdown-link">Conferences</a>
+                            <a href="#patents" class="dropdown-link">Patents</a>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#student-life" class="nav-link">Student Life</a>
+                        <div class="dropdown-menu">
+                            <a href="#hostels" class="dropdown-link">Hostels</a>
+                            <a href="#clubs" class="dropdown-link">Clubs & Societies</a>
+                            <a href="#sports" class="dropdown-link">Sports</a>
+                            <a href="#events" class="dropdown-link">Events</a>
+                            <a href="#campus-facilities" class="dropdown-link">Campus Facilities</a>
+                            <a href="#student-support" class="dropdown-link">Student Support</a>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#information-corner" class="nav-link">Information Corner</a>
+                        <div class="dropdown-menu">
+                            <a href="#news" class="dropdown-link">News & Announcements</a>
+                            <a href="#notices" class="dropdown-link">Notices</a>
+                            <a href="#tenders" class="dropdown-link">Tenders</a>
+                            <a href="#careers" class="dropdown-link">Careers</a>
+                            <a href="#contact" class="dropdown-link">Contact Us</a>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#online-services" class="nav-link">Online Services</a>
+                        <div class="dropdown-menu">
+                            <a href="#student-portal" class="dropdown-link">Student Portal</a>
+                            <a href="#faculty-portal" class="dropdown-link">Faculty Portal</a>
+                            <a href="#erp" class="dropdown-link">ERP Login</a>
+                            <a href="#online-payment" class="dropdown-link">Online Payment</a>
+                            <a href="#grievance" class="dropdown-link">Grievance Redressal</a>
+                            <a href="#feedback" class="dropdown-link">Feedback System</a>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Home Section -->
+        <section id="home" class="page-section active">
+            <!-- Photo Slider Section with Images -->
+            <div class="photo-slider-section">
+                <div class="slider-container">
+                    <div class="slider" id="photoSlider">
+                        <!-- Slide 1 -->
+                        <div class="slide active" style="background-image: url('1.jpg')">
+                            <div class="slide-content">
+                                <h2>Welcome to Pandit shambhu nath shukla University</h2>
+                                <p>A Premier Institution of Higher Education Committed to Excellence, Innovation, and Social Transformation</p>
+                                <div class="slider-buttons">
+                                 
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Slide 2 -->
+                        <div class="slide" style="background-image: url('2.jpg')">
+                            <div class="slide-content">
+                                <h2>State-of-the-Art Infrastructure</h2>
+                                <p>Modern classrooms, advanced laboratories, and world-class facilities for holistic education</p>
+                                <div class="slider-buttons">
+                                  
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Slide 3 -->
+                        <div class="slide" style="background-image: url('3.jpg')">
+                            <div class="slide-content">
+                                <h2>Research & Innovation Hub</h2>
+                                <p>Cutting-edge research facilities fostering innovation and discovery across disciplines</p>
+                                <div class="slider-buttons">
+                                    
+                                
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Slide 4 -->
+                        <div class="slide" style="background-image: url('8.jpg')">
+                            <div class="slide-content">
+                                <h2>Vibrant Campus Life</h2>
+                                <p>Dynamic student community with diverse cultural, sports, and extracurricular activities</p>
+                                <div class="slider-buttons">
+                                   
+                                   
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Manual Navigation Buttons -->
+                    <div class="manual-nav-buttons">
+                        <button class="manual-nav-btn" id="prevBtn">
+                            <i class="fas fa-chevron-left"></i> Previous
+                        </button>
+                        <button class="manual-nav-btn" id="nextBtn">
+                            Next <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                    
+                    <!-- Slider Navigation -->
+                    <div class="slider-nav" id="sliderNav">
+                        <div class="slider-dot active"></div>
+                        <div class="slider-dot"></div>
+                        <div class="slider-dot"></div>
+                        <div class="slider-dot"></div>
+                    </div>
+                    
+                    <!-- Slider Arrows -->
+                    <div class="slider-arrows">
+                        <div class="slider-arrow prev-arrow" id="prevArrow">
+                            <i class="fas fa-chevron-left"></i>
+                        </div>
+                        <div class="slider-arrow next-arrow" id="nextArrow">
+                            <i class="fas fa-chevron-right"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- User Type Selection -->
+            <div class="user-selection-section">
+                <div class="container">
+                    <h2>Personalized Experience</h2>
+                    <p>Select your role to get customized features and information</p>
+                    <div class="user-type-selection">
+                        <button class="user-type-btn active" data-type="student">Student</button>
+                        <button class="user-type-btn" data-type="faculty">Faculty</button>
+                        <button class="user-type-btn" data-type="visitor">Visitor</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Features Section -->
+            <div class="ai-features">
+                <h2 class="section-title">AI-Powered Campus Features</h2>
+                <div class="features-grid">
+                    <div class="feature-card" onclick="openChatbot()">
+                        <div class="feature-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <h3>UniBot AI Assistant</h3>
+                        <p>24/7 AI assistant for all your campus queries</p>
+                    </div>
+                    <div class="feature-card" onclick="showVirtualTour()">
+                        <div class="feature-icon">
+                            <i class="fas fa-vr-cardboard"></i>
+                        </div>
+                        <h3>Virtual Campus Tour</h3>
+                        <p>Explore our campus in immersive 360° view</p>
+                    </div>
+                    <div class="feature-card" onclick="showCareerRecommendation()">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>AI Career Guidance</h3>
+                        <p>Get personalized career recommendations</p>
+                    </div>
+                    <div class="feature-card" onclick="showEventCalendar()">
+                        <div class="feature-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <h3>Smart Event Calendar</h3>
+                        <p>Never miss important campus events</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Us Section -->
+        <section id="about" class="page-section">
+            <div class="page-container">
+                <h2 class="page-title">About Pandit Shambhunath Shukla University</h2>
+                
+                <div class="page-content">
+                    <h3>Our Heritage</h3>
+                    <p>Established in 2020, Pandit Shambhunath Shukla University is named after the renowned educationist and social reformer Pandit Shambhunath Shukla. The university was established with a vision to provide quality higher education to the youth of the region and contribute to the nation's development through education and research.</p>
+                    
+                    <h3>Vision & Mission</h3>
+                    <div class="content-grid">
+                        <div class="content-card">
+                            <h4>Our Vision</h4>
+                            <p>To be a globally recognized center of excellence in education, research, and innovation that transforms lives and society through knowledge creation and dissemination.</p>
+                        </div>
+                        <div class="content-card">
+                            <h4>Our Mission</h4>
+                            <p>To provide inclusive, high-quality education that fosters critical thinking, creativity, and ethical leadership while promoting research and innovation that addresses societal challenges.</p>
+                        </div>
+                    </div>
+                    
+                    <h3>Core Values</h3>
+                    <ul>
+                        <li>Excellence in Teaching and Research</li>
+                        <li>Integrity and Ethical Conduct</li>
+                        <li>Innovation and Creativity</li>
+                        <li>Inclusivity and Diversity</li>
+                        <li>Social Responsibility</li>
+                        <li>Collaboration and Partnership</li>
+                    </ul>
+                    
+                    <h3>Leadership</h3>
+                    <div class="content-grid">
+                        <div class="content-card">
+                            <h4>Vice Chancellor</h4>
+                            <p>Prof. Ram shankar, PhD</p>
+                            <p>An eminent scholar with over 25 years of experience in academia and research.</p>
+                        </div>
+                        <div class="content-card">
+                            <h4>Registrar</h4>
+                            <p>Dr. Ashish Tiwari</p>
+                            <p>Administrative head with expertise in educational management and policy.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Administration Section -->
+        <section id="administration" class="page-section">
+            <div class="page-container">
+                <h2 class="page-title">University Administration</h2>
+                
+                <div class="page-content">
+                    <h3>Administrative Structure</h3>
+                    <p>The university administration is structured to ensure efficient governance and management of academic and administrative functions.</p>
+                    
+                    <div class="content-grid">
+                        <div class="content-card">
+                            <h4>Vice Chancellor's Office</h4>
+                            <p>The Vice Chancellor is the principal executive and academic officer of the university, responsible for the overall administration and academic leadership.</p>
+                        </div>
+                        <div class="content-card">
+                            <h4>Registrar's Office</h4>
+                            <p>The Registrar is responsible for academic administration, student affairs, and general administration of the university.</p>
+                        </div>
+                        <div class="content-card">
+                            <h4>Finance Officer</h4>
+                            <p>The Finance Officer manages the financial resources, budgeting, and financial planning of the university.</p>
+                        </div>
+                        <div class="content-card">
+                            <h4>Controller of Examinations</h4>
+                            <p>Responsible for conducting examinations, evaluation, and declaration of results in a fair and transparent manner.</p>
+                        </div>
+                    </div>
+                    
+                    <h3>Departments</h3>
+                    <div class="content-grid">
+                        <div class="content-card">
+                            <h4>Department of Computer Science</h4>
+                            <p>Offering B.Tech, M.Tech, and PhD programs in Computer Science and related fields.</p>
+                        </div>
+                        <div class="content-card">
+                            <h4>Department of Management</h4>
+                            <p>Offering BBA, MBA, and PhD programs with specializations in various management domains.</p>
+                        </div>
+                        <div class="content-card">
+                            <h4>Department of Sciences</h4>
+                            <p>Offering B.Sc, M.Sc, and PhD programs in Physics, Chemistry, Mathematics, and Life Sciences.</p>
+                        </div>
+                        <div class="content-card">
+                            <h4>Department of Humanities</h4>
+                            <p>Offering BA, MA, and PhD programs in English, History, Sociology, and Political Science.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Admissions & Fees Section -->
+        <section id="admissions" class="page-section">
+            <div class="page-container">
+                <h2 class="page-title">Admissions & Fees</h2>
+                
+                <div class="page-content">
+                    <h3>Admission Process</h3>
+                    <p>The admission process at PSS University is designed to be transparent, merit-based, and accessible to students from diverse backgrounds.</p>
+                    
+                    <div class="content-grid">
+                        <div class="content-card">
+                            <h4>Undergraduate Programs</h4>
+                            <p>Admission to UG programs is based on performance in the qualifying examination and/or entrance test conducted by the university.</p>
+                            <button class="tour-btn">Apply Now</button>
+                        </div>
+                        <div class="content-card">
+                            <h4>Postgraduate Programs</h4>
+                            <p>Admission to PG programs is based on performance in the qualifying examination and/or entrance test and interview.</p>
+                            <button class="tour-btn">Apply Now</button>
+                        </div>
+                        <div class="content-card">
+                            <h4>PhD Programs</h4>
+                            <p>Admission to PhD programs is based on performance in the entrance test and interview conducted by the respective departments.</p>
+                            <button class="tour-btn">Apply Now</button>
+                        </div>
+                    </div>
+                    
+                    <h3>Fee Structure</h3>
+                    <div class="content-grid">
+                        <div class="content-card">
+                            <h4>B.Tech Programs</h4>
+                            <p>Annual Fee: ₹85,000</p>
+                            <p>Hostel Fee: ₹45,000 per semester</p>
+                        </div>
+                        <div class="content-card">
+                            <h4>MBA Program</h4>
+                            <p>Annual Fee: ₹1,20,000</p>
+                            <p>Hostel Fee: ₹45,000 per semester</p>
+                        </div>
+                        <div class="content-card">
+                            <h4>B.Sc Programs</h4>
+                            <p>Annual Fee: ₹35,000</p>
+                            <p>Hostel Fee: ₹45,000 per semester</p>
+                        </div>
+                    </div>
+                    
+                    <h3>Scholarships</h3>
+                    <p>The university offers various scholarships to meritorious and economically disadvantaged students:</p>
+                    <ul>
+                        <li>Merit-based Scholarships</li>
+                        <li>Need-based Financial Aid</li>
+                        <li>Sports Scholarships</li>
+                        <li>Special Scholarships for SC/ST/OBC students</li>
+                        <li>Alumni-sponsored Scholarships</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Virtual Tour Section with Video Background -->
+        <section class="virtual-tour" id="virtualTour">
+            <video class="tour-video-bg" autoplay muted loop>
+                <source src="campus 2.jpg" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <div class="tour-container">
+                <h2>Virtual Campus Tour</h2>
+                <p>Experience our campus from anywhere in the world</p>
+                <div class="tour-preview">
+                    <video class="tour-video" controls poster="campus 1.jpg">
+                        <source src="" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+                <u><h2>virtual video</h2></u>
+
+               <video autoplay muted loop  controls  src="prashashnik.mp4"   height="500px" style="border-radius: 14px;">
+                    <i class="fas fa-external-link-alt"></i> View Full Tour
+                </a>
+            </div>
+        </section>
+
+        <!-- Career Recommendation -->
+        <section class="career-recommendation" id="careerRecommendation">
+            <div class="career-container">
+                <h2 class="section-title">AI Career & Course Recommendation</h2>
+                <p style="text-align: center; margin-bottom: 2rem;">Tell us your interests and get personalized recommendations</p>
+                
+                <div class="interest-input">
+                    <textarea id="interestInput" placeholder="Example: I like coding and business. I enjoy problem-solving and want to work in technology sector..."></textarea>
+                    <button class="recommend-btn" onclick="getRecommendations()">
+                        Get AI Recommendations
+                    </button>
+                </div>
+
+                <div class="recommendation-result" id="recommendationResult">
+                    <h3>AI Recommendations for You:</h3>
+                    <div id="recommendationList" style="margin-top: 1rem;">
+                        <!-- Recommendations will be added here by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Event Calendar -->
+        <section class="event-calendar" id="eventCalendar">
+            <div class="calendar-container">
+                <h2 style="text-align: center; margin-bottom: 1rem;">Smart Event Calendar</h2>
+                <p style="text-align: center; margin-bottom: 2rem;">Upcoming campus events and activities</p>
+                
+                <div class="calendar" id="eventCalendarList">
+                    <!-- Events will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 3D Classroom -->
+        <section class="classroom-3d">
+            <div class="classroom-container">
+                <h2 class="section-title">3D Virtual Classroom</h2>
+                <p style="text-align: center; margin-bottom: 2rem;">Experience our state-of-the-art classrooms in 3D</p>
+                
+                <div class="classroom-preview">
+                    <div>
+                        <i class="fas fa-cube" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                        <p>Interactive 3D Classroom Environment</p>
+                        <button class="classroom-btn" onclick="exploreClassroom()">
+                            Explore Classroom
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="footer-container">
+                <div class="footer-content">
+                    <div class="footer-column">
+                        <h3>Contact Info</h3>
+                        <p><i class="fas fa-map-marker-alt"></i> PTSNS Campus, Shahdol, MP</p>
+                        <p><i class="fas fa-phone"></i> +91-1234567890</p>
+                        <p><i class="fas fa-envelope"></i> info@ptsnsuniversity.ac.in</p>
+                    </div>
+                    <div class="footer-column">
+                        <h3>Quick Links</h3>
+                        <a href="#admissions">Admissions</a>
+                        <a href="#academics">Academics</a>
+                        <a href="#research">Research</a>
+                        <a href="#student-life">Campus Life</a>
+                    </div>
+                    <div class="footer-column">
+                        <h3>AI Services</h3>
+                        <a href="#" onclick="openChatbot()">UniBot Assistant</a>
+                        <a href="#" onclick="showVirtualTour()">Virtual Tour</a>
+                        <a href="#" onclick="showCareerRecommendation()">Career Guidance</a>
+                        <a href="#" onclick="showEventCalendar()">Event Calendar</a>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2025 Pandit Shambhunath Shukla University. All Rights Reserved.</p>
+                </div>
+            </div>
+        </footer>
+
+        <!-- AI Chatbot -->
+        <div class="ai-chatbot" id="aiChatbot">
+            <div class="chat-header">
+                <div>
+                    <h3>UniBot Assistant</h3>
+                    <p>How can I help you today?</p>
+                </div>
+                <button id="closeChatbot" style="background: none; border: none; color: white; cursor: pointer;">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="chat-body" id="chatBody">
+                <div class="chat-message bot-message">
+                    Hello! I'm UniBot, your AI campus assistant. How can I help you with university information today?
+                </div>
+            </div>
+            <div class="chat-input">
+                <input type="text" id="chatInput" placeholder="Type your message...">
+                <button class="send-btn" id="sendMessage">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Floating Icons -->
+     
+    <script>
+        // Preloader functionality
+        window.addEventListener('load', function() {
+            // Update percentage during loading
+            const percentageElement = document.getElementById('percentage');
+            let percentage = 0;
+            
+            const interval = setInterval(() => {
+                percentage += 2;
+                percentageElement.textContent = `${percentage}%`;
+                
+                if (percentage >= 100) {
+                    clearInterval(interval);
+                    
+                    // Hide preloader and show main content after loading
+                    setTimeout(function() {
+                        const preloader = document.getElementById('preloader');
+                        const mainContent = document.getElementById('main-content');
+                        
+                        preloader.style.opacity = '0';
+                        preloader.style.visibility = 'hidden';
+                        
+                        mainContent.style.display = 'block';
+                        setTimeout(() => {
+                            mainContent.style.opacity = '1';
+                        }, 100);
+                    }, 200);
+                }
+            }, 40);
+        });
+
+        // Photo Slider Functionality with Manual Controls
+        document.addEventListener('DOMContentLoaded', function() {
+            const slides = document.querySelectorAll('.slide');
+            const dots = document.querySelectorAll('.slider-dot');
+            const prevArrow = document.getElementById('prevArrow');
+            const nextArrow = document.getElementById('nextArrow');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const slider = document.getElementById('photoSlider');
+            let currentSlide = 0;
+            let slideInterval;
+
+            // Function to show a specific slide
+            function showSlide(n) {
+                // Remove active class from all slides and dots
+                slides.forEach(slide => slide.classList.remove('active'));
+                dots.forEach(dot => dot.classList.remove('active'));
+                
+                // Update current slide index
+                currentSlide = (n + slides.length) % slides.length;
+                
+                // Add active class to current slide and dot
+                slides[currentSlide].classList.add('active');
+                dots[currentSlide].classList.add('active');
+            }
+
+            // Function to show next slide
+            function nextSlide() {
+                showSlide(currentSlide + 1);
+            }
+
+            // Function to show previous slide
+            function prevSlide() {
+                showSlide(currentSlide - 1);
+            }
+
+            // Start automatic slideshow
+            function startSlideShow() {
+                slideInterval = setInterval(nextSlide, 4000); // Change slide every 4 seconds
+            }
+
+            // Stop automatic slideshow
+            function stopSlideShow() {
+                clearInterval(slideInterval);
+            }
+
+            // Event listeners for arrows
+            nextArrow.addEventListener('click', () => {
+                stopSlideShow();
+                nextSlide();
+                startSlideShow();
+            });
+
+            prevArrow.addEventListener('click', () => {
+                stopSlideShow();
+                prevSlide();
+                startSlideShow();
+            });
+
+            // Event listeners for manual buttons
+            nextBtn.addEventListener('click', () => {
+                stopSlideShow();
+                nextSlide();
+                startSlideShow();
+            });
+
+            prevBtn.addEventListener('click', () => {
+                stopSlideShow();
+                prevSlide();
+                startSlideShow();
+            });
+
+            // Event listeners for dots
+            dots.forEach((dot, index) => {
+                dot.addEventListener('click', () => {
+                    stopSlideShow();
+                    showSlide(index);
+                    startSlideShow();
+                });
+            });
+
+            // Touch events for manual sliding
+            slider.addEventListener('touchstart', (e) => {
+                startX = e.touches[0].clientX;
+                isDragging = true;
+                stopSlideShow();
+            });
+
+            slider.addEventListener('touchmove', (e) => {
+                if (!isDragging) return;
+                endX = e.touches[0].clientX;
+            });
+
+            slider.addEventListener('touchend', () => {
+                if (!isDragging) return;
+                isDragging = false;
+                
+                const diffX = startX - endX;
+                const threshold = 50; // Minimum swipe distance
+                
+                if (Math.abs(diffX) > threshold) {
+                    if (diffX > 0) {
+                        // Swipe left - next slide
+                        nextSlide();
+                    } else {
+                        // Swipe right - previous slide
+                        prevSlide();
+                    }
+                }
+                
+                startSlideShow();
+            });
+
+            // Mouse events for manual sliding
+            slider.addEventListener('mousedown', (e) => {
+                startX = e.clientX;
+                isDragging = true;
+                stopSlideShow();
+                e.preventDefault();
+            });
+
+            slider.addEventListener('mousemove', (e) => {
+                if (!isDragging) return;
+                endX = e.clientX;
+            });
+
+            slider.addEventListener('mouseup', () => {
+                if (!isDragging) return;
+                isDragging = false;
+                
+                const diffX = startX - endX;
+                const threshold = 50; // Minimum swipe distance
+                
+                if (Math.abs(diffX) > threshold) {
+                    if (diffX > 0) {
+                        // Swipe left - next slide
+                        nextSlide();
+                    } else {
+                        // Swipe right - previous slide
+                        prevSlide();
+                    }
+                }
+                
+                startSlideShow();
+            });
+
+            slider.addEventListener('mouseleave', () => {
+                if (!isDragging) return;
+                isDragging = false;
+                startSlideShow();
+            });
+
+            // Pause slideshow when hovering over slider
+            slider.addEventListener('mouseenter', stopSlideShow);
+            slider.addEventListener('mouseleave', startSlideShow);
+
+            // Start the slideshow
+            startSlideShow();
+        });
+
+        // Theme Toggle Functionality
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = themeToggle.querySelector('i');
+        
+        // Check for saved theme or prefer color scheme
+        const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
+        if (prefersDarkScheme.matches || localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark-mode');
+            themeIcon.classList.remove('fa-moon');
+            themeIcon.classList.add('fa-sun');
+        }
+        
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            
+            if (document.body.classList.contains('dark-mode')) {
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+                localStorage.setItem('theme', 'light');
+            }
+        });
+
+        // Navigation Menu Functionality
+        const navLinks = document.querySelectorAll('.nav-link');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navList = document.getElementById('navList');
+        const pageSections = document.querySelectorAll('.page-section');
+
+        // Mobile menu toggle
+        mobileMenuBtn.addEventListener('click', () => {
+            navList.classList.toggle('active');
+        });
+
+        // Navigation click handler
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                
+                // Remove active class from all links and sections
+                navLinks.forEach(l => l.classList.remove('active'));
+                pageSections.forEach(section => section.classList.remove('active'));
+                
+                // Add active class to clicked link
+                link.classList.add('active');
+                
+                // Get the target section ID
+                const targetId = link.getAttribute('href').substring(1);
+                
+                // Show the target section
+                document.getElementById(targetId).classList.add('active');
+                
+                // Close mobile menu if open
+                if (window.innerWidth <= 768) {
+                    navList.classList.remove('active');
+                }
+                
+                // Scroll to top
+                window.scrollTo(0, 0);
+            });
+        });
+
+        // Notification functionality
+        const notificationIcon = document.getElementById('notificationIcon');
+        const notificationBadge = document.querySelector('.notification-badge');
+        
+        notificationIcon.addEventListener('click', (e) => {
+            e.stopPropagation();
+            // In a real app, this would mark notifications as read
+            notificationBadge.style.display = 'none';
+        });
+
+        // Close notification dropdown when clicking elsewhere
+        document.addEventListener('click', () => {
+            const notificationDropdown = document.querySelector('.notification-dropdown');
+            notificationDropdown.style.opacity = '0';
+            notificationDropdown.style.visibility = 'hidden';
+            notificationDropdown.style.transform = 'translateY(10px)';
+        });
+
+        notificationIcon.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const notificationDropdown = document.querySelector('.notification-dropdown');
+            notificationDropdown.style.opacity = '1';
+            notificationDropdown.style.visibility = 'visible';
+            notificationDropdown.style.transform = 'translateY(0)';
+        });
+
+        // AI Chatbot functionality
+        const aiAssistantBtn = document.getElementById('aiAssistantBtn');
+        const aiChatbot = document.getElementById('aiChatbot');
+        const closeChatbot = document.getElementById('closeChatbot');
+        const chatBody = document.getElementById('chatBody');
+        const chatInput = document.getElementById('chatInput');
+        const sendMessage = document.getElementById('sendMessage');
+
+        function openChatbot() {
+            aiChatbot.style.display = 'flex';
+        }
+
+        function closeChatbotFunc() {
+            aiChatbot.style.display = 'none';
+        }
+
+        aiAssistantBtn.addEventListener('click', openChatbot);
+        closeChatbot.addEventListener('click', closeChatbotFunc);
+
+        // Send message function
+        function sendChatMessage() {
+            const message = chatInput.value.trim();
+            if (message) {
+                // Add user message
+                const userMessage = document.createElement('div');
+                userMessage.className = 'chat-message user-message';
+                userMessage.textContent = message;
+                chatBody.appendChild(userMessage);
+                
+                // Clear input
+                chatInput.value = '';
+                
+                // Simulate AI response
+                setTimeout(() => {
+                    const botMessage = document.createElement('div');
+                    botMessage.className = 'chat-message bot-message';
+                    botMessage.textContent = getAIResponse(message);
+                    chatBody.appendChild(botMessage);
+                    chatBody.scrollTop = chatBody.scrollHeight;
+                }, 1000);
+                
+                chatBody.scrollTop = chatBody.scrollHeight;
+            }
+        }
+
+        sendMessage.addEventListener('click', sendChatMessage);
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                sendChatMessage();
+            }
+        });
+
+        // Enhanced AI response logic
+        function getAIResponse(message) {
+            const lowerMessage = message.toLowerCase();
+            
+            if (lowerMessage.includes('admission') || lowerMessage.includes('apply')) {
+                return "Admissions for 2025 are open! You can apply through our online portal. Deadline is May 31, 2025. Would you like me to send you the application link?";
+            } else if (lowerMessage.includes('course') || lowerMessage.includes('program')) {
+                return "We offer B.Tech, M.Tech, MBA, B.Sc, M.Sc and various other programs. Our AI system can recommend the best program based on your interests. Would you like to try our career guidance feature?";
+            } else if (lowerMessage.includes('fee') || lowerMessage.includes('cost') || lowerMessage.includes('tuition')) {
+                return "Fee structure varies by program. B.Tech annual fee is approximately ₹85,000, MBA is ₹1,20,000. We offer various scholarships and financial aid options. Would you like detailed fee breakdown for a specific program?";
+            } else if (lowerMessage.includes('hostel') || lowerMessage.includes('accommodation')) {
+                return "We have separate hostels for boys and girls with all modern amenities including WiFi, laundry, and 24/7 security. Hostel fee is ₹45,000 per semester including meals.";
+            } else if (lowerMessage.includes('contact') || lowerMessage.includes('email') || lowerMessage.includes('phone')) {
+                return "You can contact us at info@ptsnsuniversity.ac.in or call +91-1234567890. Our address: PTSNS Campus, Shahdol, MP. Our office hours are 9 AM to 5 PM, Monday to Saturday.";
+            } else if (lowerMessage.includes('campus') || lowerMessage.includes('tour') || lowerMessage.includes('visit')) {
+                return "We offer both physical and virtual campus tours. Our virtual tour is available 24/7 and provides a 360° view of our entire campus. Would you like to start the virtual tour now?";
+            } else if (lowerMessage.includes('event') || lowerMessage.includes('calendar')) {
+                return "We have various events throughout the year including Tech Fest, Cultural Festival, Career Fair, and Research Symposium. Check our event calendar for upcoming events and dates.";
+            } else if (lowerMessage.includes('library') || lowerMessage.includes('book')) {
+                return "Our smart library has over 50,000 books and digital resources. The AI system can recommend books based on your courses and interests. Library is open from 8 AM to 10 PM.";
+            } else if (lowerMessage.includes('thank') || lowerMessage.includes('thanks')) {
+                return "You're welcome! Is there anything else I can help you with today?";
+            } else {
+                return "I understand you're asking about: " + message + ". For detailed information, please visit our website or contact administration. You can also ask me about admissions, courses, fees, hostels, or campus facilities.";
+            }
+        }
+
+        // User type selection
+        const userTypeBtns = document.querySelectorAll('.user-type-btn');
+        let currentUserType = 'student';
+        
+        userTypeBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                userTypeBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentUserType = btn.dataset.type;
+                updateHomepageForUserType(currentUserType);
+            });
+        });
+
+        function updateHomepageForUserType(userType) {
+            // Update chatbot greeting based on user type
+            const greeting = document.querySelector('.chat-body .bot-message');
+            if (greeting) {
+                if (userType === 'student') {
+                    greeting.textContent = "Hello student! I'm UniBot, your AI campus assistant. I can help with courses, assignments, events, and campus information.";
+                } else if (userType === 'faculty') {
+                    greeting.textContent = "Hello faculty member! I'm UniBot, your AI campus assistant. I can help with class schedules, research resources, and administrative tasks.";
+                } else {
+                    greeting.textContent = "Hello visitor! I'm UniBot, your AI campus assistant. I can help with campus information, tours, and general inquiries.";
+                }
+            }
+            
+            // Update feature recommendations based on user type
+            updateFeatureRecommendations(userType);
+        }
+
+        function updateFeatureRecommendations(userType) {
+            // This would update recommendations based on user type
+            console.log(`Updated recommendations for: ${userType}`);
+        }
+
+        // Feature navigation
+        function showVirtualTour() {
+            document.getElementById('virtualTour').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function showCareerRecommendation() {
+            document.getElementById('careerRecommendation').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function showEventCalendar() {
+            document.getElementById('eventCalendar').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Career recommendation logic
+        function getRecommendations() {
+            const interestText = document.getElementById('interestInput').value.trim();
+            const resultDiv = document.getElementById('recommendationResult');
+            const listDiv = document.getElementById('recommendationList');
+            
+            if (!interestText) {
+                alert('Please describe your interests to get recommendations');
+                return;
+            }
+            
+            // Clear previous recommendations
+            listDiv.innerHTML = '';
+            
+            // Analyze interests and generate recommendations
+            const interests = interestText.toLowerCase();
+            let recommendations = [];
+            
+            if (interests.includes('coding') || interests.includes('programming') || interests.includes('software')) {
+                if (interests.includes('business') || interests.includes('management')) {
+                    recommendations.push({
+                        title: 'B.Tech in Computer Science & Business Systems',
+                        description: 'Perfect blend of coding and business management with industry-focused curriculum'
+                    });
+                    recommendations.push({
+                        title: 'B.Tech in IT with MBA Dual Degree',
+                        description: 'Technical expertise combined with business leadership skills'
+                    });
+                } else {
+                    recommendations.push({
+                        title: 'B.Tech in Computer Science & Engineering',
+                        description: 'Comprehensive programming and software development education'
+                    });
+                    recommendations.push({
+                        title: 'B.Tech in Artificial Intelligence & Machine Learning',
+                        description: 'Cutting-edge AI technologies and applications'
+                    });
+                }
+            }
+            
+            if (interests.includes('business') || interests.includes('management') || interests.includes('marketing')) {
+                recommendations.push({
+                    title: 'Bachelor of Business Administration (BBA)',
+                    description: 'Foundation in business principles and management practices'
+                });
+                recommendations.push({
+                    title: 'MBA with Technology Management',
+                    description: 'Business leadership with focus on technology-driven organizations'
+                });
+            }
+            
+            if (interests.includes('research') || interests.includes('science') || interests.includes('analysis')) {
+                recommendations.push({
+                    title: 'B.Sc in Data Science',
+                    description: 'Data analysis, statistics, and machine learning applications'
+                });
+            }
+            
+            // Add default recommendations if none matched
+            if (recommendations.length === 0) {
+                recommendations.push({
+                    title: 'B.Tech in Computer Science & Engineering',
+                    description: 'Versatile program with excellent career opportunities'
+                });
+                recommendations.push({
+                    title: 'Bachelor of Business Administration',
+                    description: 'Strong foundation for various business careers'
+                });
+            }
+            
+            // Display recommendations
+            recommendations.forEach(rec => {
+                const card = document.createElement('div');
+                card.className = 'course-card';
+                card.innerHTML = `
+                    <h4>${rec.title}</h4>
+                    <p>${rec.description}</p>
+                `;
+                listDiv.appendChild(card);
+            });
+            
+            resultDiv.style.display = 'block';
+            resultDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // Event calendar data
+        const events = [
+            { title: 'Tech Fest 2025', date: 'March 15-17, 2025', location: 'Main Auditorium' },
+            { title: 'Career Fair', date: 'April 5, 2025', location: 'Sports Complex' },
+            { title: 'Research Symposium', date: 'April 20, 2025', location: 'Conference Hall' },
+            { title: 'Cultural Festival', date: 'May 10-12, 2025', location: 'University Grounds' },
+            { title: 'Alumni Meet', date: 'June 5, 2025', location: 'Convocation Hall' },
+            { title: 'Workshop on AI in Education', date: 'July 15, 2025', location: 'Tech Building Room 101' }
+        ];
+
+        // Populate event calendar
+        function populateEventCalendar() {
+            const calendarDiv = document.getElementById('eventCalendarList');
+            calendarDiv.innerHTML = '';
+            
+            events.forEach(event => {
+                const eventCard = document.createElement('div');
+                eventCard.className = 'event-card';
+                eventCard.innerHTML = `
+                    <h4>${event.title}</h4>
+                    <p><i class="far fa-calendar"></i> ${event.date}</p>
+                    <p><i class="fas fa-map-marker-alt"></i> ${event.location}</p>
+                `;
+                calendarDiv.appendChild(eventCard);
+            });
+        }
+
+        // Virtual tour function
+        function startVirtualTour() {
+            alert('Starting virtual campus tour... In a real implementation, this would launch the 360° campus viewer.');
+        }
+
+        // Classroom exploration function
+        function exploreClassroom() {
+            alert('Opening 3D classroom... In a real implementation, this would launch the interactive 3D classroom environment.');
+        }
+
+        // Initialize with some sample data
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add welcome message to chatbot
+            const welcomeMessage = document.createElement('div');
+            welcomeMessage.className = 'chat-message bot-message';
+            welcomeMessage.textContent = "Welcome to Pandit Shambhunath Shukla University! I'm UniBot, your AI assistant. I can help with admissions, courses, events, and campus information.";
+            chatBody.appendChild(welcomeMessage);
+            
+            // Populate event calendar
+            populateEventCalendar();
+            
+            // Set initial user type
+            updateHomepageForUserType(currentUserType);
+        });
+    </script>
+</body>
+</html>
